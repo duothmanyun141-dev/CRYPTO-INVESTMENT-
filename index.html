@@ -77,5 +77,30 @@ function move(sign) {
 document.getElementById('dep').onclick = function () { move(1); };
 document.getElementById('wit').onclick = function () { move(-1); };
 </script>
-</body>
+<section id="deposit" style="background:#101b30;padding:30px 20px;text-align:center;color:white;">
+<h2 style="color:#00e5a0;">Deposit Funds</h2>
+
+<p>Send money using Mobile Money</p>
+
+<div style="background:#142039;padding:20px;border-radius:10px;">
+<h3>MTN Mobile Money</h3>
+<p>Payment Number: YOUR_MTN_NUMBER</p>
+
+<h3>Airtel Money</h3>
+<p>Payment Number: YOUR_AIRTEL_NUMBER</p>
+</div>
+
+<form onsubmit="submitDeposit(event)" style="max-width:350px;margin:auto;">
+
+<select id="payment" required style="width:100%;padding:12px;margin:10px 0;">
+<option value="">Select Payment Method</option>
+<option value="MTN Mobile Money">MTN Mobile Money</option>
+<option value="Airtel Money">Airtel Money</option>
+</select>
+
+<input type="number" id="amount" placeholder="Amount in UGX" min="1000" required style="width:100%;padding:12px;margin:10px 0;">
+
+<input type="text" id="transaction" placeholder="Mobile Money Transaction ID" required style="width:100%;padding:12px;margin:10px 0;">
+
+<button type="submit">
 </html>
