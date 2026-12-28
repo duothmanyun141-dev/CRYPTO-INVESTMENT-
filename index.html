@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crypto Demo | Learn before you invest</title>
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--text:#13203a;--muted:#54617a;--line:#d6deeb;--blue:#1f4fd8;--on:#fff;--warn:#ffe9a8;--warntext:#3d2e00}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1729;--card:#18233b;--text:#eef2fb;--muted:#a8b4cc;--line:#2c3a59;--blue:#8fb0ff;--on:#0f1729;--warn:#453708;--warntext:#ffe9a8}}
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:640px;margin:auto;padding:0 20px}
+.note{background:var(--warn);color:var(--warntext);text-align:center;padding:10px 16px;font-size:.9rem}
+h1{font-size:2.2rem;line-height:1.15;margin:40px 0 12px}
+h2{font-size:1.3rem;margin:40px 0 12px}
+p{color:var(--muted)}
+.btn{display:inline-block;margin-top:20px;padding:12px 20px;border-radius:8px;background:var(--blue);color:var(--on);text-decoration:none;font-weight:600}
+table{width:100%;border-collapse:collapse;background:var(--card)}
+td,th{padding:12px;border-bottom:1px solid var(--line);text-align:left}
+td:last-child,th:last-child{text-align:right}
+input{width:100%;padding:12px;margin:8px 0;font-size:1rem;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text)}
+output{display:block;font-size:1.2rem;font-weight:600}
+li{margin-bottom:8px;color:var(--muted)}
+ul{padding-left:20px}
+button.btn{border:0;font-size:1rem;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+footer{margin:40px 0;font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="note">Demo website. No real money or crypto is accepted.</div>
+<main class="wrap">
+  <h1>Learn crypto before you risk money</h1>
+  <p>See how prices and amounts work, using example numbers only.</p>
+  <a class="btn" href="#wallet">Open demo wallet</a>
+
+  <h2 id="wallet">Demo wallet</h2>
+  <p>Play money only. Coin A has a made-up fixed price of $100.</p>
+  <output id="bal"></output>
+  <label for="amt">Amount in demo dollars</label>
+  <input id="amt" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="50">
+  <div class="row">
+    <button class="btn" data-a="Deposit">Deposit</button>
+    <button class="btn" data-a="Withdraw">Withdraw</button>
+    <button class="btn" data-a="Buy">Buy Coin A</button>
+    <button class="btn" data-a="Sell">Sell Coin A</button>
+  </div>
+  <p id="msg" role="status"></p>
+  <h2>History</h2>
+  <ul id="log"></ul>
+  <button class="btn" id="reset">Reset demo</button>
+
+  <h2>Stay safe</h2>
+  <ul>
+    <li>Crypto prices can fall fast. You can lose all your money.</li>
+    <li>Be careful of anyone who promises guaranteed profit.</li>
+    <li>Never share your password or wallet recovery words.</li>
+  </ul>
+
+  <footer><p>This page is for learning. It is not financial advice.</p></footer>
+</main>
+<script>
+// Play money, stored only in this browser. Amounts are kept in cents.
+var KEY = 'demoWallet', d = {cash: 0, coin: 0, log: []};
+try { d = JSON.parse(localStorage.getItem(KEY)) || d; } catch (e) {}
+var $ = function (id) { return document.getElementById(id); };
+function money(c) { return '$' + (c / 100).toFixed(2); }
+function show() {
+  $('bal').textContent = 'Cash ' + money(d.cash) + ', Coin A worth ' + money(d.coin);
+  $('log').textContent = '';
+  d.log.forEach(function (t) {
+    var li = document.createElement('li'); li.textContent = t; $('log').appendChild(li);
+  });
+  try { localStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {}
+}
+document.querySelectorAll('[data-a]').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var a = btn.dataset.a, c = Math.round(Number($('amt').value) * 100);
+    if (!(c > 0)) { $('msg').textContent = 'Enter an amount above zero.'; return; }
+    if ((a === 'Withdraw' || a === 'Buy') && c > d.cash) { $('msg').textContent = 'Not enough demo cash.'; return; }
+    if (a === 'Sell' && c > d.coin) { $('msg').textContent = 'Not enough Coin A.'; return; }
+    if (a === 'Deposit') d.cash += c;
+    if (a === 'Withdraw') d.cash -= c;
+    if (a === 'Buy') { d.cash -= c; d.coin += c; }
+    if (a === 'Sell') { d.cash += c; d.coin -= c; }
+    d.log.unshift(a + ' ' + money(c) + ' (demo)');
+    $('msg').textContent = a + ' done.';
+    show();
+  });
+});
+$('reset').addEventListener('click', function () {
+  d = {cash: 0, coin: 0, log: []}; $('msg').textContent = 'Demo reset.'; show();
+});
+show();
+</script>
+</body>
+</html>
