@@ -6,3 +6,35 @@
 <p>Learn about crypto. Demo only, no real money.</p>
 <p>Prices can fall, and you can lose money.</p>
 </body>
+
+<section id="deposit" style="background:#101b30;padding:30px 20px;text-align:center;color:white;font-family:Arial;">
+
+<h2 style="color:#00e5a0;">Deposit Funds</h2>
+
+<p>Choose your payment method and deposit to your account.</p>
+
+<div style="background:#142039;padding:20px;border-radius:12px;max-width:400px;margin:auto;">
+
+<h3 style="color:#00e5a0;">MTN Mobile Money</h3>
+<p>Payment Number: YOUR_MTN_NUMBER</p>
+
+<h3 style="color:#00e5a0;">Airtel Money</h3>
+<p>Payment Number: YOUR_AIRTEL_NUMBER</p>
+
+<hr>
+
+<form onsubmit="submitDeposit(event)">
+
+<label>Payment Method</label>
+
+<select id="payment" required style="width:100%;padding:12px;margin:10px 0;">
+<option value="">Select Payment</option>
+<option value="MTN Mobile Money">MTN Mobile Money</option>
+<option value="Airtel Money">Airtel Money</option>
+</select>
+
+<label>Deposit Amount (UGX)</label>
+
+<input type="number" id="amount" min="1000" placeholder="Enter amount" required style="width:100%;padding:12px;margin:10px 0;">
+
+<label>Transact
