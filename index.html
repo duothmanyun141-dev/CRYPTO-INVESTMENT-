@@ -6,38 +6,44 @@
 <p>Learn about crypto. Demo only, no real money.</p>
 <p>Prices can fall, and you can lose money.</p>
 </body>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+import {
+  getAuth
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  addDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
-<section id="deposit" style="background:#101b30;padding:30px 20px;text-align:center;color:white;font-family:Arial;">
+const firebaseConfig = {
+  apiKey: "AIzaSyB32rWW8G7je6TE6fWwh-gOe3q-kywJeg0",
+  authDomain: "crypto--investment.firebaseapp.com",
+  projectId: "crypto--investment",
+  storageBucket: "crypto--investment.firebasestorage.app",
+  messagingSenderId: "438842089343",
+  appId: "1:438842089343:web:0d25f82d6f15892bccc44a"
+};
 
-<h2 style="color:#00e5a0;">Deposit Funds</h2>
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-<p>Choose your payment method and deposit to your account.</p>
+window.submitDeposit = async function(event) {
+  event.preventDefault();
 
-<div style="background:#142039;padding:20px;border-radius:12px;max-width:400px;margin:auto;">
+  const user = auth.currentUser;
 
-<h3 style="color:#00e5a0;">MTN Mobile Money</h3>
-<p>Payment Number: YOUR_MTN_NUMBER</p>
+  if (!user) {
+    alert("Please log in before submitting a deposit.");
+    return;
+  }
 
-<h3 style="color:#00e5a0;">Airtel Money</h3>
-<p>Payment Number: YOUR_AIRTEL_NUMBER</p>
-
-<hr>
-
-<form onsubmit="submitDeposit(event)">
-
-<label>Payment Method</label>
-
-<select id="payment" required style="width:100%;padding:12px;margin:10px 0;">
-<option value="">Select Payment</option>
-<option value="MTN Mobile Money">MTN Mobile Money</option>
-<option value="Airtel Money">Airtel Money</option>
-</select>
-
-<label>Deposit Amount (UGX)</label>
-
-<input type="number" id="amount" min="1000" placeholder="Enter amount" required style="width:100%;padding:12px;margin:10px 0;">
-
-<label>Transact
+  const amount = Number(document.getEle
+<p>Learn about crypto. Demo only, no real money.</p>
+<p>Prices can fall, and you can lose money.
 // Import the functions you need from the SDKs you need
 import { initializeApp } from "firebase/app";
 // TODO: Add SDKs for Firebase products that you want to use
