@@ -18,7 +18,63 @@ h2{font-size:1.7rem;margin-bottom:16px}
 h3{color:#00e5a0;font-size:1.3rem}
 p{color:#c0c8da;margin:12px 0}
 .btn{display:inline-block;margin:8px;padding:12px 24px;border:0;border-radius:8px;background:#00e5a0;color:#06140f;font:600 1rem system-ui,sans-serif;text-decoration:none}
-.card{background:#16213b;border-radius:16px;padding:36px 2
+.card{background:#16213b;border-radius:16px;padding:36px 20px;margin:20px 0}
+input{width:100%;padding:12px;border-radius:8px;border:1px solid #33456d;background:#0a1020;color:#fff;font-size:1rem}
+footer{padding:30px 24px;color:#8c97b0;font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="note">Demo only. No real money or crypto is accepted.</div>
+<header id="home">
+  <div class="logo">CRYPTO WEALTH</div>
+  <nav><a href="#home">Home</a><a href="#plans">Plans</a><a href="#about">About</a></nav>
+</header>
+
+<section>
+  <h1>Invest in the Future</h1>
+  <p>Explore cryptocurrency and digital finance. Practise with play money before you risk real money.</p>
+  <a class="btn" href="#wallet">Get Started</a>
+  <a class="btn" href="#wallet">Login</a>
+</section>
+
+<section id="plans">
+  <h2>Investment Plans</h2>
+  <div class="card"><h3>Starter</h3><p>For beginners exploring crypto investment.</p><a class="btn" href="#wallet">Explore</a></div>
+  <div class="card"><h3>Growth</h3><p>For people learning about digital assets.</p><a class="btn" href="#wallet">Explore</a></div>
+  <div class="card"><h3>Premium</h3><p>Learn about more advanced digital assets.</p><a class="btn" href="#wallet">Explore</a></div>
+</section>
+
+<section id="wallet">
+  <h2>Demo Wallet</h2>
+  <div class="card">
+    <h3 id="bal">Balance: $0.00</h3>
+    <p><input id="amt" type="number" inputmode="decimal" placeholder="Amount"></p>
+    <button class="btn" id="dep">Deposit</button>
+    <button class="btn" id="wit">Withdraw</button>
+    <p id="msg">Play money only.</p>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Crypto Wealth</h2>
+  <p>A demo platform for exploring cryptocurrency and digital assets.</p>
+</section>
+
+<footer>© 2026 Crypto Wealth<br>Cryptocurrency involves risk. Returns are not guaranteed.</footer>
+
+<script>
+var cents = 0;
+function move(sign) {
+  var c = Math.round(Number(document.getElementById('amt').value) * 100);
+  var msg = document.getElementById('msg');
+  if (!(c > 0)) { msg.textContent = 'Enter an amount above zero.'; return; }
+  if (cents + sign * c < 0) { msg.textContent = 'Not enough demo money.'; return; }
+  cents += sign * c;
+  document.getElementById('bal').textContent = 'Balance: $' + (cents / 100).toFixed(2);
+  msg.textContent = 'Done (play money).';
+}
+document.getElementById('dep').onclick = function () { move(1); };
+document.getElementById('wit').onclick = function () { move(-1); };
 </script>
 </body>
 </html>
