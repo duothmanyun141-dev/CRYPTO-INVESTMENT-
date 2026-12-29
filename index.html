@@ -133,3 +133,45 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <form method="POST">
     <input type="email" name="email" placeholder="Email" required><br><
+
+<?php
+require "config.php";
+
+if (!isset($_SESSION["user_id"])) {
+    header("Location: login.php");
+    exit;
+}
+
+$stmt = $pdo->prepare(
+    "SELECT full_name, username, email
+    FROM users WHERE id = ?"
+);
+
+$stmt->execute([$_SESSION["user_id"]]);
+
+$user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+if (!$user) {
+    session_destroy();
+    header("Location: login.php");
+    exit;
+}
+?>
+
+<h1>Crypto Wealth Dashboard</h1>
+
+<h2>Welcome, <?php
+echo htmlspecialchars($user["full_name"]);
+?></h2>
+
+<p>Username:
+<?php echo htmlspecialchars($user["username"]); ?></p>
+
+<p>Email:
+<?php echo htmlspecialchars($user["email"]); ?></p>
+
+<h3>Your Account</h3>
+
+<p>Demo dashboard. No real funds are held.</p>
+
+<a href="logout.php">Logout</a>
