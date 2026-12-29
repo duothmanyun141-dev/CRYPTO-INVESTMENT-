@@ -1,46 +1,613 @@
 <!DOCTYPE html>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crypto Wealth</title>
-<body style="font-family:sans-serif;text-align:center;padding:30px">
-<h1>Crypto Wealth</h1>
-<p>Learn about crypto. Demo only, no real money.</p>
-<p>Prices can fall, and you can lose money.</p>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crypto Wealth | Invest in the Future</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #020b20;
+    color: white;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 6%;
+    background: #06132b;
+    border-bottom: 1px solid #163b75;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #00f477;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 12px;
+}
+
+nav a:hover {
+    color: #00f477;
+}
+
+button {
+    border: none;
+    padding: 13px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.green-btn {
+    background: #00f477;
+    color: #001327;
+}
+
+.green-btn:hover {
+    background: #00cf65;
+}
+
+.outline-btn {
+    background: transparent;
+    border: 1px solid #00f477;
+    color: white;
+}
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 80px 7%;
+    gap: 40px;
+    background: linear-gradient(120deg, #020b20, #062451);
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #00f477;
+}
+
+.hero p {
+    font-size: 19px;
+    color: #c5d2e7;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.hero-art {
+    font-size: 150px;
+    text-align: center;
+    filter: drop-shadow(0 0 25px #008cff);
+}
+
+section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 40px;
+}
+
+.section-title span {
+    color: #00f477;
+}
+
+.plans {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.plan {
+    background: #071a39;
+    border: 1px solid #174b93;
+    border-radius: 18px;
+    padding: 30px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.plan:hover {
+    transform: translateY(-8px);
+    border-color: #00f477;
+}
+
+.plan h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.plan .amount {
+    font-size: 27px;
+    color: #00f477;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.plan p {
+    margin: 12px 0;
+    color: #c5d2e7;
+}
+
+.plan button {
+    margin-top: 20px;
+    width: 100%;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    text-align: center;
+}
+
+.feature {
+    background: #071a39;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.feature h3 {
+    color: #00f477;
+    margin-bottom: 12px;
+}
+
+.about {
+    background: #06132b;
+    line-height: 1.8;
+    text-align: center;
+}
+
+.about p {
+    max-width: 750px;
+    margin: auto;
+    color: #c5d2e7;
+}
+
+footer {
+    padding: 30px 7%;
+    text-align: center;
+    background: #020817;
+    color: #aab8cf;
+    line-height: 2;
+}
+
+footer a {
+    color: #00f477;
+    text-decoration: none;
+}
+
+/* Popup */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+}
+
+.modal-box {
+    background: #071a39;
+    border: 1px solid #00f477;
+    padding: 30px;
+    width: 100%;
+    max-width: 400px;
+    border-radius: 18px;
+}
+
+.modal-box h2 {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.modal-box input {
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #244c7c;
+    background: #020b20;
+    color: white;
+}
+
+.modal-box button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.close {
+    float: right;
+    cursor: pointer;
+    font-size: 24px;
+    color: #00f477;
+}
+
+.notice {
+    font-size: 12px;
+    color: #aab8cf;
+    margin-top: 15px;
+    text-align: center;
+}
+
+/* Mobile */
+
+@media (max-width: 800px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    nav {
+        margin: 15px 0;
+    }
+
+    nav a {
+        margin: 6px;
+        display: inline-block;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 50px 6%;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-art {
+        font-size: 100px;
+    }
+
+    .plans {
+        grid-template-columns: 1fr;
+    }
+
+    .features {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 450px) {
+    .features {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">₿ Crypto <span>Wealth</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#plans">Plans</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div>
+        <button class="outline-btn" onclick="openModal('login')">
+            Login
+        </button>
+
+        <button class="green-btn" onclick="openModal('register')">
+            Register
+        </button>
+    </div>
+</header>
+
+<!-- HERO -->
+
+<div class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>Invest in the <span>Future</span></h1>
+
+        <p>
+            Discover the world of cryptocurrency.
+            Learn about digital assets, investment strategies,
+            and how to manage financial risks.
+        </p>
+
+        <button class="green-btn"
+        onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">
+            Explore Plans →
+        </button>
+
+        <button class="outline-btn"
+        onclick="openModal('register')">
+            Get Started
+        </button>
+
+        <p style="margin-top:25px;font-size:14px;">
+            🔒 Security Awareness &nbsp; | &nbsp;
+            📈 Market Education &nbsp; | &nbsp;
+            🌍 Digital Finance
+        </p>
+
+    </div>
+
+    <div class="hero-art">
+        ₿
+    </div>
+
+</div>
+
+<!-- PLANS -->
+
+<section id="plans">
+
+    <h2 class="section-title">
+        Explore Our <span>Plans</span>
+    </h2>
+
+    <div class="plans">
+
+        <div class="plan">
+
+            <h3>Starter</h3>
+
+            <p>Perfect for beginners</p>
+
+            <div class="amount">$20 - $100</div>
+
+            <p>Learn about crypto basics</p>
+            <p>7 Day Learning Program</p>
+            <p>Educational Resources</p>
+
+            <button class="green-btn"
+            onclick="openModal('register')">
+                Get Started →
+            </button>
+
+        </div>
+
+        <div class="plan">
+
+            <h3>Growth</h3>
+
+            <p>Build your knowledge</p>
+
+            <div class="amount">$100 - $1,000</div>
+
+            <p>Explore investment strategies</p>
+            <p>14 Day Learning Program</p>
+            <p>Risk Management Education</p>
+
+            <button class="green-btn"
+            onclick="openModal('register')">
+                Get Started →
+            </button>
+
+        </div>
+
+        <div class="plan">
+
+            <h3>Premium</h3>
+
+            <p>Advanced learning</p>
+
+            <div class="amount">$500 - $10,000</div>
+
+            <p>Advanced crypto education</p>
+            <p>30 Day Learning Program</p>
+            <p>Market Analysis Resources</p>
+
+            <button class="green-btn"
+            onclick="openModal('register')">
+                Get Started →
+            </button>
+
+        </div>
+
+    </div>
+
+    <p style="text-align:center;color:#aab8cf;margin-top:25px;">
+        Demo plans only. No deposits, real investments, or guaranteed returns.
+    </p>
+
+</section>
+
+<!-- FEATURES -->
+
+<section>
+
+    <h2 class="section-title">
+        Why <span>Crypto Wealth?</span>
+    </h2>
+
+    <div class="features">
+
+        <div class="feature">
+            <h3>🔐 Security</h3>
+            <p>Learn digital security and account protection.</p>
+        </div>
+
+        <div class="feature">
+            <h3>📊 Education</h3>
+            <p>Understand markets and digital assets.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🌍 Community</h3>
+            <p>Explore the growing world of crypto.</p>
+        </div>
+
+        <div class="feature">
+            <h3>💡 Knowledge</h3>
+            <p>Make informed financial decisions.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+    <h2 class="section-title">
+        About <span>Crypto Wealth</span>
+    </h2>
+
+    <p>
+        Crypto Wealth is a cryptocurrency education demo platform
+        designed to help people understand digital assets,
+        financial markets, investment strategies, and risks.
+        Our goal is to make digital finance easier to understand
+        through accessible learning resources and a modern interface.
+    </p>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <h2>Crypto <span style="color:#00f477;">Wealth</span></h2>
+
+    <p>Learn • Explore • Understand</p>
+
+    <p>
+        <a href="#home">Home</a> |
+        <a href="#plans">Plans</a> |
+        <a href="#about">About</a> |
+        <a href="#contact">Contact</a>
+    </p>
+
+    <p>© 2026 Crypto Wealth. All rights reserved.</p>
+
+    <p>Cryptocurrency involves risk. This website is a demo and educational project.</p>
+
+</footer>
+
+<!-- LOGIN / REGISTER MODAL -->
+
+<div class="modal" id="modal">
+
+    <div class="modal-box">
+
+        <span class="close" onclick="closeModal()">×</span>
+
+        <h2 id="modalTitle">Welcome</h2>
+
+        <form onsubmit="demoSubmit(event)">
+
+            <input id="fullname" type="text"
+            placeholder="Full Name" required>
+
+            <input type="email"
+            placeholder="Email Address" required>
+
+            <input type="password"
+            placeholder="Password (10+ characters)"
+            minlength="10" required>
+
+            <button class="green-btn" id="submitBtn">
+                Create Account
+            </button>
+
+        </form>
+
+        <p class="notice" id="modalNotice">
+            Demo interface only. Accounts are not stored.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+function openModal(type) {
+
+    document.getElementById("modal").style.display = "flex";
+
+    if (type === "login") {
+
+        document.getElementById("modalTitle").innerText = "Welcome Back";
+
+        document.getElementById("submitBtn").innerText = "Login";
+
+        document.getElementById("fullname").style.display = "none";
+
+    } else {
+
+        document.getElementById("modalTitle").innerText = "Create Account";
+
+        document.getElementById("submitBtn").innerText = "Register";
+
+        document.getElementById("fullname").style.display = "block";
+
+    }
+}
+
+function closeModal() {
+
+    document.getElementById("modal").style.display = "none";
+
+}
+
+function demoSubmit(event) {
+
+    event.preventDefault();
+
+    alert("This is a demo UI. Registration and login are not connected to a database yet.");
+
+}
+
+window.onclick = function(event) {
+
+    let modal = document.getElementById("modal");
+
+    if (event.target === modal) {
+
+        closeModal();
+
+    }
+
+}
+
+</script>
+
 </body>
-<script type="module">
-
-
-session_start();
-?>
-
-<?php
-require "config.php";
-
-$message = "";
-
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
-
-    $email = trim($_POST["email"]);
-    $password = $_POST["password"];
-
-    $stmt = $pdo->prepare(
-        "SELECT * FROM users WHERE email = ?"
-    );
-
-    $stmt->execute([$email]);
-
-    $user = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if ($user && password_verify(
-        $password,
-        $user["password_hash"]
-    )) {
-
-        if ($user["status"] !== "active") {
-            $message = "Your account is suspended.";
-
-        } else {
-            session_regenerate_id(true);
-
-            $_SESSION["user_id"] = $user["id"];
-            $_SESSION["username"] = $user["username"];
-
+</html>
