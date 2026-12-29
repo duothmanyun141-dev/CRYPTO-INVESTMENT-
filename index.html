@@ -608,23 +608,74 @@ window.onclick = function(event) {
 }
 
 </script>
-
 </body>
 </html>
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-// Your web app's Firebase configuration
-const firebaseConfig = {
-  apiKey: "AIzaSyB32rWW8G7je6TE6fWwh-gOe3q-kywJeg0",
-  authDomain: "crypto--investment.firebaseapp.com",
-  projectId: "crypto--investment",
-  storageBucket: "crypto--investment.firebasestorage.app",
-  messagingSenderId: "438842089343",
-  appId: "1:438842089343:web:0d25f82d6f15892bccc44a"
-};
+<title>Crypto Investment</title>
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #041126;
+    color: white;
+}
+
+header {
+    background: #071a35;
+    padding: 20px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #00f477;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+}
+
+nav a:hover {
+    color: #00f477;
+}
+
+button {
+    padding: 13px 22px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 5px;
+}
+
+.green {
+    background: #00f477;
+    color: #041126;
+}
+
+.dark {
+    background: transparent;
+    border: 1px solid #00f477;
+    color: white;
+}
+
+.hero {
+    padding: 
