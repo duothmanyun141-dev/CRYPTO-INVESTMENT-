@@ -680,5 +680,36 @@ button {
 }
 </style>
 
+<div id="firebase-account" style="background:#0b1730;color:white;padding:25px;border-radius:15px;margin:20px auto;max-width:400px;font-family:Arial">
+  <h2>Crypto Wealth Account</h2>
+
+  <input id="email" type="email" placeholder="Your email"
+    style="padding:12px;width:90%;margin:8px 0">
+
+  <input id="password" type="password" placeholder="Password (6+ characters)"
+    style="padding:12px;width:90%;margin:8px 0">
+
+  <button id="register" class="green">Register</button>
+  <button id="login" class="green">Login</button>
+  <button id="logout" class="dark" hidden>Logout</button>
+
+  <p id="message">Register or login to your account.</p>
+  <div id="dashboard" hidden>
+    <h3>My Dashboard</h3>
+    <p id="user-email"></p>
+    <p>Your account is connected.</p>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
+  onAut
 </body>
 </html>
